@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica Streaming</title>
+</head>
+
+<body>
+
+<h1>Práctica: Streaming de Video</h1>
+
+<video id="player" controls preload="metadata" width="800" poster="poster.jpg">
+  <!-- Fuentes progresivas -->
+  <source src="output_1080p.webm" type="video/webm">
+  <source src="output_1080p.mp4" type="video/mp4">
+
+  <!-- Subtítulos -->
+  <track kind="captions" src="subs.vtt" srclang="es" label="Español" default>
+</video>
+
+<!-- Librería HLS -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<script>
+  const video = document.getElementById('player');
+
+  // Ruta del maestro HLS
+  const hlsSource = "hls/master.m3u8";
+
+  if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    // Safari y iOS lo soportan nativamente
+    video.src = hlsSource;
+  } else if (Hls.isSupported()) {
+    // Chrome, Edge, Firefox
+    const hls = new Hls();
+    hls.loadSource(hlsSource);
+    hls.attachMedia(video);
+  }
+</script>
+
+</body>
+</html>
